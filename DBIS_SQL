@@ -1,0 +1,70 @@
+
+
+
+DROP TABLE IF EXISTS instructor;
+
+CREATE TABLE instructor (
+    ID CHAR(5) PRIMARY KEY,
+    name VARCHAR(20) NOT NULL,
+    dept_name VARCHAR(20),
+    salary NUMERIC(8,2)
+);
+
+
+INSERT INTO instructor (ID, name, dept_name, salary)
+VALUES
+('1213', 'Shojoy', 'CSE', 66000),
+('1214', 'Anon', 'CSE', 76000),
+('1215', 'Rashed', 'EEE', 86000);
+
+-- All Columns 
+SELECT * FROM instructor;
+
+-- Removes Duplicates 
+SELECT dept_name FROM instructor;
+
+SELECT DISTINCT dept_name FROM instructor; 
+
+SELECT ID, name, salary / 12 AS monthly_salary FROM instructor;
+
+SELECT name FROM instructor WHERE dept_name = 'CSE';
+
+SELECT ID,name,salary FROM instructor
+WHERE dept_name = 'EEE';
+
+SELECT name
+FROM instructor
+WHERE dept_name = 'CSE' AND salary > 70000;
+
+SELECT ID,name,dept_name FROM instructor
+WHERE salary BETWEEN 70000 AND 80000;
+
+
+SELECT ID, name, salary*10 AS new_salary
+FROM instructor;
+
+--Select the records which Contains ‘sh' anywhere in name
+SELECT * FROM instructor
+WHERE name LIKE '%sh%';  
+
+--Select the names which starts with ‘An’
+SELECT name FROM instructor
+WHERE name LIKE 'An%';
+
+-- Select the names that have exactly 4 characters 
+SELECT name FROM instructor
+WHERE name LIKE '____';
+
+-- Select the names that have at least 5 characters 
+SELECT name FROM instructor
+WHERE name LIKE '_____%';
+
+-- sort name alphabetically 
+SELECT name
+FROM instructor
+ORDER BY name; 
+
+-- Sort Salary largest to smallest (descreasing) 
+SELECT name,salary
+FROM instructor
+ORDER BY salary DESC;
